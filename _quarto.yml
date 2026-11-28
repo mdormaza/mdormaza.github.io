@@ -3,18 +3,20 @@ project:
   output-dir: docs
 
 website:
-  title: "mdormaza.github.io"
+  title: ""
   navbar:
     left:
       - href: index.qmd
         text: Home
-      - about.qmd
+      - href: text_analysis.qmd
+        text: Apple Earnings Call Sentiment Analysis
+      - href: maps.qmd
+        text: Map Visualization
 
 format:
   html:
     theme:
-      - cosmo
-      - brand
+      - lux
     css: styles.css
     toc: true
 

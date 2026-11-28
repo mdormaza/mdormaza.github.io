@@ -1,11 +1,29 @@
 ---
-title: "mdormaza.github.io"
+title: "Mateo Ormaza"
+about:
+  template: trestles
+  image: MO.jpeg
+  links:
+    - icon: github
+      text: GitHub
+      href: https://github.com/mdormaza
+    - icon: linkedin
+      text: LinkedIn
+      href: https://www.linkedin.com/in/mateoormaza/
+    - icon: envelope
+      text: Email
+      href: mailto:mdormaza@gmail.com
 ---
 
-This is a Quarto website.
+## Education
 
-To learn more about Quarto websites visit <https://quarto.org/docs/websites>.
+BA in Mathematics, Statistics & Data Science<br>
+2024-Present | St. Olaf College
 
-```{r}
-1 + 1
-```
+## Experience
+
+Portfolio Solutions & Analytics Intern<br>
+2027 | Barings
+
+R&D Analytics Intern<br>
+2026 | Hollister Incorporated

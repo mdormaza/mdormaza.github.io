@@ -1,5 +1,84 @@
 ---
-title: "maps"
+title: "Bad Drivers by US State"
+subtitle: 'Mateo Ormaza'
 format: html
+editor_options: 
+  chunk_output_type: console
+editor: 
+  markdown: 
+    wrap: 72
 ---
 
+```{r}
+#| echo: false
+#| warning: false
+#| message: false
+
+# library loading
+
+library(tidyverse)
+library(maps)
+library(stringr)
+library(sf)
+
+# driving data reading
+
+bad_drivers <- read_csv("bad-drivers.csv")
+
+# renaming and mutating...
+
+bad_drivers <- bad_drivers |>
+  rename(
+    fatal_collision_rate = "Number of drivers involved in fatal collisions per billion miles",
+    speeding_pct = "Percentage Of Drivers Involved In Fatal Collisions Who Were Speeding",
+    alcohol_pct = "Percentage Of Drivers Involved In Fatal Collisions Who Were Alcohol-Impaired"
+  ) |>
+  mutate(dominating_type = case_when(
+    speeding_pct > alcohol_pct ~ "Speeding",
+    speeding_pct < alcohol_pct ~ "Alcohol",
+    TRUE ~ "Equal"
+  ),
+  State = str_to_lower(State)
+  ) 
+
+# state data reading
+
+states1 <- map_data("state")
+states2 <- read_sf("https://rstudio.github.io/leaflet/json/us-states.geojson") |>
+  select(name, geometry)
+
+# data joining
+
+bad_drivers1 <- bad_drivers |>
+  right_join(states1, by = c("State" = "region")) |>
+  rename(region = State)
+```
+
+```{r}
+# numerical data visualization - static
+
+bad_drivers1 |>
+  ggplot(mapping = aes(x = long, y = lat, group = group)) + 
+  geom_polygon(aes(fill = fatal_collision_rate), color = "black") +
+  labs(
+    title = "Number of drivers involved in fatal collisions per billion miles by US State",
+    fill = "Fatal collision rate",
+    caption = "Data source: FiveThirtyEight"
+  ) +
+  theme_void()
+```
+
+```{r}
+# categorical data visualization - static
+
+bad_drivers1 |>
+  ggplot(mapping = aes(x = long, y = lat, group = group)) + 
+  geom_polygon(aes(fill = dominating_type), color = "black") +
+  labs(
+    title = "Dominant fatal collision factor by US state",
+    fill = "Dominant factor",
+    caption = "Data source: FiveThirtyEight"
+  ) +
+  theme_void() +
+  scale_fill_brewer(palette = "Blues")
+```

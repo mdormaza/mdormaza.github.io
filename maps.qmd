@@ -20,6 +20,8 @@ library(tidyverse)
 library(maps)
 library(stringr)
 library(sf)
+library(htmltools)
+library(leaflet)
 
 # driving data reading
 
@@ -39,22 +41,33 @@ bad_drivers <- bad_drivers |>
     TRUE ~ "Equal"
   ),
   State = str_to_lower(State)
-  ) 
+  ) |>
+  select(State, fatal_collision_rate, speeding_pct, alcohol_pct, dominating_type)
 
 # state data reading
 
 states1 <- map_data("state")
 states2 <- read_sf("https://rstudio.github.io/leaflet/json/us-states.geojson") |>
-  select(name, geometry)
+  select(name, geometry) |>
+  mutate(name = str_to_lower(name))
 
 # data joining
 
 bad_drivers1 <- bad_drivers |>
   right_join(states1, by = c("State" = "region")) |>
-  rename(region = State)
+  rename(region = State) |>
+  filter(!(region %in% c("alaska", "hawaii")))
+
+bad_drivers2 <- states2 |>
+  left_join(bad_drivers, by = c("name" = "State")) |>
+  filter(!(name %in% c("alaska", "hawaii")))
 ```
 
 ```{r}
+#| echo: false
+#| warning: false
+#| message: false
+
 # numerical data visualization - static
 
 bad_drivers1 |>
@@ -69,6 +82,10 @@ bad_drivers1 |>
 ```
 
 ```{r}
+#| echo: false
+#| warning: false
+#| message: false
+
 # categorical data visualization - static
 
 bad_drivers1 |>
@@ -81,4 +98,82 @@ bad_drivers1 |>
   ) +
   theme_void() +
   scale_fill_brewer(palette = "Blues")
+```
+
+```{r}
+#| echo: false
+#| warning: false
+#| message: false
+
+# numerical data visualization - dynamic
+
+pal <- colorNumeric("Blues", domain = bad_drivers2$fatal_collision_rate)
+
+bad_drivers2 <- bad_drivers2 |>
+  mutate(labels = str_c(str_to_title(name), ": ", fatal_collision_rate, " fatal collisions / billion miles"))
+
+labels <- lapply(bad_drivers2$labels, HTML)
+
+leaflet(bad_drivers2) %>%
+  setView(-96, 37.8, 4) %>%
+  addTiles() %>%
+  addPolygons(
+    fillColor = ~pal(fatal_collision_rate),
+    weight = 2,
+    opacity = 1,
+    color = "white",
+    dashArray = "3",
+    fillOpacity = 0.7,
+    highlightOptions = highlightOptions(
+      weight = 5,
+      color = "#666",
+      dashArray = "",
+      fillOpacity = 0.7,
+      bringToFront = TRUE),
+    label = labels,
+    labelOptions = labelOptions(
+      style = list("font-weight" = "normal", padding = "3px 8px"),
+      textsize = "15px",
+      direction = "auto")) %>%
+  addLegend(pal = pal, values = ~fatal_collision_rate, opacity = 0.7, title = NULL,
+            position = "bottomright")
+```
+
+```{r}
+#| echo: false
+#| warning: false
+#| message: false
+
+# categorical data visualization - dynamic
+
+pal <- colorFactor("Blues", domain = bad_drivers2$dominating_type)
+
+bad_drivers2 <- bad_drivers2 |>
+  mutate(labels = str_c(str_to_title(name), ": ", alcohol_pct, "% alcohol, ", speeding_pct, "% speed"))
+
+labels <- lapply(bad_drivers2$labels, HTML)
+
+leaflet(bad_drivers2) %>%
+  setView(-96, 37.8, 4) %>%
+  addTiles() %>%
+  addPolygons(
+    fillColor = ~pal(dominating_type),
+    weight = 2,
+    opacity = 1,
+    color = "white",
+    dashArray = "3",
+    fillOpacity = 0.7,
+    highlightOptions = highlightOptions(
+      weight = 5,
+      color = "#666",
+      dashArray = "",
+      fillOpacity = 0.7,
+      bringToFront = TRUE),
+    label = labels,
+    labelOptions = labelOptions(
+      style = list("font-weight" = "normal", padding = "3px 8px"),
+      textsize = "15px",
+      direction = "auto")) %>%
+  addLegend(pal = pal, values = ~dominating_type, opacity = 0.7, title = NULL,
+            position = "bottomright")
 ```

@@ -9,7 +9,7 @@ editor:
     wrap: 72
 ---
 
-Code for this analysis can be found at ___
+[View the code for this analysis on GitHub](https://github.com/mdormaza/mdormaza.github.io/blob/main/maps.qmd)
 
 ```{r}
 #| echo: false
@@ -87,15 +87,13 @@ bad_drivers1 |>
   theme_void()
 ```
 
-```{r}
-bad_drivers1
-```
-
-```{r}
-bad_drivers1 |> distinct(region, fatal_collision_rate) |> arrange(fatal_collision_rate)
-```
-
-There is a large range of number of drivers involved in fatal collisions per billion miles across US states and DC, varying from 5.9 to 23.9. North Dakota, South Carolina, and West Virginia have the highest fatal collision rates, while Washington D.C., Massachusetts, and Minnesota have the lowest rates. The West Coast and Northeast appear to generally have the lowest fatal collision rates, while the South and the Northern Plains have the highest rates.
+There is a large range of number of drivers involved in fatal collisions
+per billion miles across US states and DC, varying from 5.9 to 23.9.
+North Dakota, South Carolina, and West Virginia have the highest fatal
+collision rates, while Washington D.C., Massachusetts, and Minnesota
+have the lowest rates. The West Coast and Northeast appear to generally
+have the lowest fatal collision rates, while the South and the Northern
+Plains have the highest rates.
 
 ```{r}
 #| echo: false
@@ -116,9 +114,19 @@ bad_drivers1 |>
   scale_fill_brewer(palette = "Blues")
 ```
 
-There is a relatively even distribution of dominant fatal collision factors across US states and DC, with 21 alcohol-dominant states, 29 speed-dominant states, and Vermont being the only state with an equal share of alcohol and speed related fatal collisions. Alcohol is the most prominent factor across the Upper Midwest and Northern Plains. Speed appears to be prevalent across the entire West. The East Coast is generally split across both factors.
+There is a relatively even distribution of dominant fatal collision
+factors across US states and DC, with 21 alcohol-dominant states, 29
+speed-dominant states, and Vermont being the only state with an equal
+share of alcohol and speed related fatal collisions. Alcohol is the most
+prominent factor across the Upper Midwest and Northern Plains. Speed
+appears to be prevalent across the entire West. The East Coast is
+generally split across both factors.
 
-Overall, there is not a clear relationship between fatal collision rates and the type of fatal collisions (alcohol, speed, equal) that occur most prominently in the US states and DC. However, fatal collision rates do seem to be strongly related to US regions, with the South and Northern Plains leading the US in rates.
+Overall, there is not a clear relationship between fatal collision rates
+and the type of fatal collisions (alcohol, speed, equal) that occur most
+prominently in the US states and DC. However, fatal collision rates do
+seem to be strongly related to US regions, with the South and Northern
+Plains leading the US in rates.
 
 # Interactive Plots
 

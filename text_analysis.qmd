@@ -9,7 +9,7 @@ editor:
     wrap: 72
 ---
 
-Code for this analysis can be found at ___
+[View the code for this analysis on GitHub](https://github.com/mdormaza/mdormaza.github.io/blob/main/text_analysis.qmd)
 
 ```{r}
 #| echo: false

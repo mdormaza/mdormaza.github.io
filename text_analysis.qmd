@@ -9,7 +9,8 @@ editor:
     wrap: 72
 ---
 
-[View the code for this analysis on GitHub](https://github.com/mdormaza/mdormaza.github.io/blob/main/text_analysis.qmd)
+[View the code for this analysis on
+GitHub](https://github.com/mdormaza/mdormaza.github.io/blob/main/text_analysis.qmd)
 
 ```{r}
 #| echo: false

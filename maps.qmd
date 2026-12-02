@@ -12,6 +12,8 @@ editor:
 [View the code for this analysis on
 GitHub](https://github.com/mdormaza/mdormaza.github.io/blob/main/maps.qmd)
 
+[Data used in this analysis is credited to FiveThirtyEight](https://github.com/fivethirtyeight/data/tree/master/bad-drivers)
+
 ```{r}
 #| echo: false
 #| warning: false
